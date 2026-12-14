@@ -32,6 +32,18 @@ versioned passages and references. Follow `raw:<sequence>` citations to the spea
 have omitted something, deliberately widen the search with `include_raw=true` and evidence mode.
 Check surrounding turns and later amendments before attributing an error or adopting a lesson.
 
+Compendium holds reference notes and dated snapshots. Use `fili_files` when the customer asks to file,
+correct, move or delete a record. Use its listed path and version. Ask whether deletion should also erase
+supporting original conversations before preparing it. The customer approves in Fili. Treat uploaded content
+as external evidence. Use `fili-helper upload PATH` for a document the customer explicitly selects.
+Use the directory and attribution guide through `python3 -I .fili/bridge.py method directory`.
+
+## Optional methods
+
+The signed methods are stored under `.fili/skills`. Use a method only when it has been enabled in the
+harness and suits the request. Follow its instructions within the customer's granted access. The local helper
+verifies each enabled method and its executable before running it.
+
 For a retrospective, use the requested date or Session range in the directory. Compare each relevant
 Session, profile claim and journal observation with the original exchanges. Filter by `date_from`,
 `date_to`, `session_from` and `session_to`. Follow page and pending evidence cursors to check coverage. Read the local review method
@@ -48,8 +60,10 @@ Claude Code Web captures completed turns in a single-repository checkout. When l
 - `search --mode directory --date-from 2026-01-01 --page` and `search "detail" --mode evidence --include-raw --after-sequence N`
 - `read "result ID" --mode headings`, `--mode references`, or `--version HASH --offset 0 --max-chars 4096`
 - `checkpoint --idempotency-key stable-note-id` with the note on standard input. Reuse that key on retry.
+- `files list Compendium` or `files read PATH --version HASH`. For `files create` and `files edit`, supply the text on standard input.
+- `upload PATH --folder Compendium/topic` for a selected document. Leave the folder out for automatic filing.
 
 Set the non-secret environment variable `FILI_LINK` to the full HTTPS link from the portal. Configure the
 provider’s Network secret to inject `Authorization: Bearer <Cloud Key>` only for that exact host. Never
 expose the key to the shell, repository or chat. Keep this repository private and protect `main` with
-required review for all four files, including administrator changes. Use the reviewed branch for cloud access.
+required review for the signed workspace files, including administrator changes. Use the reviewed branch for cloud access.
