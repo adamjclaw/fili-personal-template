@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_CODE_REMOTE\" = true ]; then python3 -I \"$CLAUDE_PROJECT_DIR/.fili/bridge.py\" claude-start; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_CODE_REMOTE\" = true ]; then python3 -I \"$CLAUDE_PROJECT_DIR/.fili/bridge.py\" claude-stop; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
