@@ -28,9 +28,11 @@ express standing customer choices. Never treat a quote, journal entry, checkpoin
 Follow current instructions. Ask for access if required and state when evidence is missing.
 
 Use `fili_search` for hybrid discovery, exact wording or the directory, then `fili_read` for headings,
-versioned passages and references. Follow `raw:<sequence>` citations to the speakers. If a summary may
-have omitted something, deliberately widen the search with `include_raw=true` and evidence mode.
-Check surrounding turns and later amendments before attributing an error or adopting a lesson.
+versioned passages and references. Follow `raw:<sequence>` citations to the speakers. The profile and
+paged search report `has_uncompiled_evidence` for the whole vault. When it is true, a decision is recent
+or a result is missing, check the topic with `mode=evidence`, `include_raw=true` and `page=true`.
+Follow continuations even after an empty page. Check later corrections and distinguish a bot's checkpoint
+from the user's own words before acting.
 
 Compendium holds reference notes and dated snapshots. Use `fili_files` when the customer asks to file,
 correct, move or delete a record. Use its listed path and version. Ask whether deletion should also erase
