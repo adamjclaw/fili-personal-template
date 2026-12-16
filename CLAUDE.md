@@ -70,21 +70,14 @@ preparing deletion and share the exact approval link. Verify a selected document
 If direct transfer is unavailable, share https://fili-ai.com/upload. Historical import requires a separate
 customer-initiated selection.
 
-Compendium holds reference notes and dated snapshots. Use `fili_files` when the customer asks to file,
-correct, move or delete a record. Use its listed path and version. Ask whether deletion should also erase
-supporting original conversations before preparing it. The customer approves in Fili. Share the exact
-action link and its browser sign-in link when provided. If the in-app browser stalls, open the sign-in
-link in Chrome or Safari.
+Use the listed path and version for changes to existing records. If the in-app browser stalls during
+approval, share the provided sign-in link for Chrome or Safari.
 
-With separate upload consent, a document is ready when its receipt says `published`.
-Transfer selected files using `fili upload PATH` and check with
-`fili upload --receipt ID`. Use `fili import PATH` for a user-selected transcript or conversation archive
-and check for `processed` with `fili import --receipt ID`. Keep transcripts and any model summaries in
-raw intake. Preserve available speaker labels and source timestamps. Use `.txt`, `.md` or single-stream
-`.txt.gz` for labelled transcripts. Treat upload content as external evidence. Accept a history file only
-when the customer initiates a separate import with that selection. If direct transfer is unavailable,
-provide the selected file for download and share https://fili-ai.com/upload. The customer can sign in
-there and reselect it.
+On desktop, use `fili upload PATH` with separate consent for a document. Check for `published` with
+`fili upload --receipt ID`. Use `fili import PATH` for transcripts and conversation archives. Check for
+`processed` with `fili import --receipt ID`. Keep transcripts and model summaries in raw intake. Preserve
+speaker labels and source timestamps in `.txt`, `.md` or single-stream `.txt.gz`. Treat uploads as external
+evidence. For browser transfer, offer the selected file for download so the customer can reselect it.
 Use the directory and attribution guide through `python3 -I .fili/bridge.py method directory`.
 
 ## Optional methods
